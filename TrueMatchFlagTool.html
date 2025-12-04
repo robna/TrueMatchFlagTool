@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🌈 TrueMatch Flag Tool 🐱</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+        
+        :root {
+            --nyan-pink: #ff99cc;
+            --nyan-blue: #003366;
+            --nyan-yellow: #ffcc00;
+            --nyan-red: #ff6699;
+            --bg-dark: #1a1a2e;
+            --bg-darker: #0f0f1a;
+            --text-light: #e0e0e0;
+            --border-brutal: 4px solid #000;
+            --rainbow-1: #ff0000;
+            --rainbow-2: #ff9900;
+            --rainbow-3: #ffff00;
+            --rainbow-4: #33ff00;
+            --rainbow-5: #0099ff;
+            --rainbow-6: #6633ff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+        
+        body {
+            font-family: 'VT323', monospace;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,153,204,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,153,255,0.1) 0%, transparent 50%);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5em;
+            text-align: center;
+            color: var(--nyan-pink);
+            text-shadow: 
+                3px 3px 0 var(--nyan-blue),
+                -1px -1px 0 var(--nyan-yellow);
+            margin-bottom: 10px;
+        }
+        
+        .nyan-cat {
+            text-align: center;
+            font-size: 12px;
+            line-height: 1;
+            font-family: monospace;
+            white-space: pre;
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .rainbow-trail {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 20px;
+            height: 24px;
+        }
+        
+        .rainbow-stripe {
+            width: 100%;
+            max-width: 600px;
+            height: 4px;
+            animation: rainbow-wave 0.5s ease-in-out infinite;
+        }
+        
+        .rainbow-stripe:nth-child(1) { background: var(--rainbow-1); animation-delay: 0s; }
+        .rainbow-stripe:nth-child(2) { background: var(--rainbow-2); animation-delay: 0.1s; }
+        .rainbow-stripe:nth-child(3) { background: var(--rainbow-3); animation-delay: 0.2s; }
+        .rainbow-stripe:nth-child(4) { background: var(--rainbow-4); animation-delay: 0.3s; }
+        .rainbow-stripe:nth-child(5) { background: var(--rainbow-5); animation-delay: 0.4s; }
+        .rainbow-stripe:nth-child(6) { background: var(--rainbow-6); animation-delay: 0.5s; }
+        
+        @keyframes rainbow-wave {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.95); }
+        }
+        
+        .panel {
+            background: var(--bg-darker);
+            border: var(--border-brutal);
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .panel-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8em;
+            color: var(--nyan-yellow);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--nyan-pink);
+        }
+        
+        label {
+            display: block;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            color: var(--nyan-pink);
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-btn, .run-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7em;
+            padding: 15px 25px;
+            border: var(--border-brutal);
+            cursor: pointer;
+            transition: all 0.1s;
+            text-transform: uppercase;
+        }
+        
+        .file-btn {
+            background: var(--nyan-blue);
+            color: white;
+        }
+        
+        .file-btn:hover {
+            background: #004488;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #000;
+        }
+        
+        .file-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+        
+        .run-btn {
+            background: var(--nyan-pink);
+            color: #000;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .run-btn:hover:not(:disabled) {
+            background: #ffaadd;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #000;
+        }
+        
+        .run-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        input[type="number"] {
+            font-family: 'VT323', monospace;
+            font-size: 1.5em;
+            background: #000;
+            color: var(--nyan-yellow);
+            border: 3px solid var(--nyan-pink);
+            padding: 10px;
+            width: 150px;
+            text-align: center;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--nyan-yellow);
+        }
+        
+        .file-list {
+            margin-top: 15px;
+            font-size: 1.2em;
+        }
+        
+        .file-item {
+            background: rgba(255,153,204,0.1);
+            border-left: 4px solid var(--nyan-pink);
+            padding: 8px 12px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            word-break: break-all;
+        }
+        
+        .file-item .file-path {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .file-item .file-name {
+            color: var(--nyan-yellow);
+        }
+        
+        .file-item .file-dir {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .file-item .remove-btn {
+            background: var(--rainbow-1);
+            border: 2px solid #000;
+            color: white;
+            padding: 2px 8px;
+            cursor: pointer;
+            font-family: 'VT323', monospace;
+            font-size: 1em;
+        }
+        
+        .log-container {
+            background: #000;
+            border: 3px solid var(--nyan-blue);
+            height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            font-family: 'VT323', monospace;
+            font-size: 1.1em;
+        }
+        
+        .log-line {
+            margin: 2px 0;
+            padding: 2px 5px;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .log-info { color: #00ccff; }
+        .log-success { color: #00ff66; }
+        .log-warning { color: #ffcc00; }
+        .log-error { color: #ff6666; }
+        .log-modified { color: var(--nyan-pink); }
+        
+        .progress-container {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 24px;
+            background: #000;
+            border: 3px solid var(--nyan-pink);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, 
+                var(--rainbow-1), var(--rainbow-2), var(--rainbow-3),
+                var(--rainbow-4), var(--rainbow-5), var(--rainbow-6));
+            background-size: 200% 100%;
+            animation: rainbow-bg 1s linear infinite;
+            transition: width 0.3s;
+        }
+        
+        @keyframes rainbow-bg {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6em;
+            color: white;
+            text-shadow: 1px 1px 0 #000;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid var(--nyan-blue);
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            color: var(--nyan-yellow);
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--nyan-pink);
+        }
+        
+        .pixel-star {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            animation: twinkle 1s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1em;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .nyan-running {
+            animation: nyan-run 0.2s steps(2) infinite;
+        }
+        
+        @keyframes nyan-run {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌈 TrueMatch Flag Tool 🐱</h1>
+        
+        <div class="nyan-cat" id="nyanCat">
+<span style="color:#ff99cc">╭━━━━━━━╮</span>
+<span style="color:#ff99cc">┃</span><span style="color:#ffcc00">▀</span><span style="color:#ff99cc">╭╮</span><span style="color:#ffcc00">▀</span><span style="color:#ff99cc">╭╮┃</span>  <span style="color:#888">~meow~</span>
+<span style="color:#ff99cc">┃ ╰╯ ╰╯┃</span>
+<span style="color:#ff99cc">╰┳━━━━┳╯</span>
+<span style="color:#ff99cc">  ┗━┛┗━┛</span>
+        </div>
+        
+        <div class="rainbow-trail">
+            <div class="rainbow-stripe"></div>
+        </div>
+        <div class="rainbow-trail" style="margin-top:-20px">
+            <div class="rainbow-stripe" style="background:var(--rainbow-2)"></div>
+        </div>
+        <div class="rainbow-trail" style="margin-top:-20px">
+            <div class="rainbow-stripe" style="background:var(--rainbow-3)"></div>
+        </div>
+        <div class="rainbow-trail" style="margin-top:-20px">
+            <div class="rainbow-stripe" style="background:var(--rainbow-4)"></div>
+        </div>
+        <div class="rainbow-trail" style="margin-top:-20px">
+            <div class="rainbow-stripe" style="background:var(--rainbow-5)"></div>
+        </div>
+        <div class="rainbow-trail" style="margin-top:-20px;margin-bottom:20px">
+            <div class="rainbow-stripe" style="background:var(--rainbow-6)"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">📁 SELECT FILES</div>
+            <label for="fileInput">Add TrueMatch .txt files:</label>
+            <input type="file" id="fileInput" accept=".txt" multiple>
+            <button class="file-btn" onclick="document.getElementById('fileInput').click()">
+                ➕ Add Files
+            </button>
+            <div class="file-list" id="fileList"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">⚙️ SETTINGS</div>
+            <label for="threshold">HQI Threshold:</label>
+            <input type="number" id="threshold" value="5.0" step="0.1" min="0">
+            <small style="display:block;margin-top:5px;color:#888">
+                Lines with HQI 1 below this value (and no marked entries) will be flagged
+            </small>
+            <small style="display:block;margin-top:10px;color:#ff9966">
+                ⚠ Browser limitation: Output files will be saved to your Downloads folder.
+                Use the Python version (truematch_flag_tool.py) to save alongside originals.
+            </small>
+        </div>
+
+        <button class="run-btn" id="runBtn" onclick="runProcessing()" disabled>
+            🚀 RUN PROCESSING
+        </button>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+            <div class="panel-title">📜 LOG OUTPUT</div>
+            <div class="log-container" id="logContainer"></div>
+            
+            <div class="stats" id="statsContainer" style="display:none">
+                <div class="stat-box">
+                    <div class="stat-value" id="statFiles">0</div>
+                    <div class="stat-label">Files Processed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statLines">0</div>
+                    <div class="stat-label">Lines Scanned</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statModified">0</div>
+                    <div class="stat-label">Lines Flagged</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Made with 💖 and pixels | TrueMatch Flag Tool v1.0
+    </footer>
+
+    <script>
+        // Add twinkling stars
+        for (let i = 0; i < 20; i++) {
+            const star = document.createElement('div');
+            star.className = 'pixel-star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+        }
+
+        // File handling - store file info with paths
+        let selectedFiles = []; // Array of {file: File, path: string}
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const runBtn = document.getElementById('runBtn');
+        const logContainer = document.getElementById('logContainer');
+
+        fileInput.addEventListener('change', (e) => {
+            for (const file of e.target.files) {
+                // Try to get the full path - browsers provide webkitRelativePath for directory uploads
+                // For security, browsers don't expose full filesystem path, but we can show what's available
+                let filePath = file.webkitRelativePath || file.name;
+                
+                // Avoid duplicates based on name and size
+                if (!selectedFiles.some(f => f.file.name === file.name && f.file.size === file.size)) {
+                    selectedFiles.push({
+                        file: file,
+                        path: filePath,
+                        // Store a unique ID for tracking
+                        id: Date.now() + '_' + Math.random().toString(36).substr(2, 9)
+                    });
+                }
+            }
+            updateFileList();
+            fileInput.value = ''; // Reset to allow re-adding same file
+        });
+
+        function updateFileList() {
+            fileList.innerHTML = '';
+            if (selectedFiles.length > 0) {
+                // Add note about browser path limitations
+                const note = document.createElement('div');
+                note.style.cssText = 'font-size: 0.9em; color: #888; margin-bottom: 10px; font-style: italic;';
+                note.textContent = '⚠ Note: Browsers hide full paths for security. Files from different folders may show same name.';
+                fileList.appendChild(note);
+            }
+            selectedFiles.forEach((fileInfo, index) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    <div class="file-path">
+                        <span class="file-name">📄 ${fileInfo.file.name}</span>
+                        <br><span class="file-dir">${formatSize(fileInfo.file.size)} | ID: ${fileInfo.id.split('_')[1]}</span>
+                    </div>
+                    <button class="remove-btn" onclick="removeFile(${index})">✕</button>
+                `;
+                fileList.appendChild(item);
+            });
+            runBtn.disabled = selectedFiles.length === 0;
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFileList();
+        }
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function log(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            const prefix = {
+                'info': '▸',
+                'success': '✓',
+                'warning': '⚠',
+                'error': '✗',
+                'modified': '★'
+            }[type] || '▸';
+            line.textContent = `[${timestamp}] ${prefix} ${message}`;
+            logContainer.appendChild(line);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function clearLog() {
+            logContainer.innerHTML = '';
+        }
+
+        // Format time duration
+        function formatDuration(ms) {
+            if (ms < 1000) return `${ms}ms`;
+            if (ms < 60000) return `${(ms / 1000).toFixed(2)}s`;
+            const mins = Math.floor(ms / 60000);
+            const secs = ((ms % 60000) / 1000).toFixed(1);
+            return `${mins}m ${secs}s`;
+        }
+
+        // Processing logic
+        async function runProcessing() {
+            const threshold = parseFloat(document.getElementById('threshold').value);
+            if (isNaN(threshold) || threshold < 0) {
+                log('Invalid threshold value!', 'error');
+                return;
+            }
+
+            clearLog();
+            runBtn.disabled = true;
+            document.getElementById('nyanCat').classList.add('nyan-running');
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('statsContainer').style.display = 'none';
+
+            let totalFiles = 0;
+            let totalLines = 0;
+            let totalModified = 0;
+            const totalStartTime = performance.now();
+
+            log(`Starting processing with HQI threshold: ${threshold}`, 'info');
+            log(`Files to process: ${selectedFiles.length}`, 'info');
+            log('─'.repeat(50), 'info');
+
+            for (let fileIdx = 0; fileIdx < selectedFiles.length; fileIdx++) {
+                const fileInfo = selectedFiles[fileIdx];
+                const file = fileInfo.file;
+                const fileStartTime = performance.now();
+                log(`Processing file: ${file.name} (ID: ${fileInfo.id.split('_')[1]})`, 'info');
+
+                try {
+                    const content = await readFileContent(file);
+                    const result = await processFileAsync(content, threshold, file.name, fileIdx, selectedFiles.length);
+                    
+                    const fileElapsed = performance.now() - fileStartTime;
+                    
+                    totalFiles++;
+                    totalLines += result.linesScanned;
+                    totalModified += result.linesModified;
+
+                    if (result.linesModified > 0) {
+                        // Generate output filename
+                        const baseName = file.name.replace(/\.txt$/i, '');
+                        const outputName = `${baseName}_fullyFlaggedBelow${threshold}.txt`;
+                        
+                        // Download the modified file
+                        downloadFile(result.content, outputName);
+                        log(`Saved: ${outputName}`, 'success');
+                    } else {
+                        log(`No modifications needed for ${file.name}`, 'warning');
+                    }
+
+                    log(`  → Scanned ${result.linesScanned} lines, flagged ${result.linesModified} | Time: ${formatDuration(fileElapsed)}`, 'info');
+
+                } catch (err) {
+                    log(`Error processing ${file.name}: ${err.message}`, 'error');
+                }
+
+                log('─'.repeat(50), 'info');
+                
+                // Update overall progress
+                const overallProgress = Math.round(((fileIdx + 1) / selectedFiles.length) * 100);
+                document.getElementById('progressFill').style.width = overallProgress + '%';
+                document.getElementById('progressText').textContent = `File ${fileIdx + 1}/${selectedFiles.length}`;
+            }
+
+            const totalElapsed = performance.now() - totalStartTime;
+
+            // Show stats
+            document.getElementById('statFiles').textContent = totalFiles;
+            document.getElementById('statLines').textContent = totalLines;
+            document.getElementById('statModified').textContent = totalModified;
+            document.getElementById('statsContainer').style.display = 'grid';
+
+            log(`✨ Processing complete! Total time: ${formatDuration(totalElapsed)} ✨`, 'success');
+            document.getElementById('nyanCat').classList.remove('nyan-running');
+            runBtn.disabled = false;
+        }
+
+        function readFileContent(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (e) => reject(new Error('Failed to read file'));
+                reader.readAsText(file);
+            });
+        }
+
+        // Utility to yield to browser for UI updates
+        function yieldToUI() {
+            return new Promise(resolve => setTimeout(resolve, 0));
+        }
+
+        // Async processing with real-time updates
+        async function processFileAsync(content, threshold, fileName, fileIdx, totalFiles) {
+            // Preserve original line endings
+            const lineEnding = content.includes('\r\n') ? '\r\n' : '\n';
+            const lines = content.split(/\r?\n/);
+            
+            let linesScanned = 0;
+            let linesModified = 0;
+            const processedLines = new Array(lines.length); // Pre-allocate array
+            
+            const totalLines = lines.length;
+            const BATCH_SIZE = 1000; // Process in batches
+            const LOG_INTERVAL = 100; // Log every N modifications
+            
+            log(`  📊 Total lines: ${totalLines}`, 'info');
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                
+                // Skip empty lines and header
+                if (i === 0 || line.trim() === '') {
+                    processedLines[i] = line;
+                    continue;
+                }
+
+                linesScanned++;
+                const fields = line.split(';');
+                
+                // Check if line has enough fields
+                if (fields.length < 7) {
+                    processedLines[i] = line;
+                    continue;
+                }
+
+                // Get HQI 1 value (index 1)
+                const hqi1 = parseFloat(fields[1]);
+                if (isNaN(hqi1)) {
+                    processedLines[i] = line;
+                    continue;
+                }
+
+                // Check if any IsMarked column has 'yes' (indices 3, 6, 9, 12, ...)
+                let hasYes = false;
+                for (let j = 3; j < fields.length; j += 3) {
+                    if (fields[j] && fields[j].toLowerCase() === 'yes') {
+                        hasYes = true;
+                        break;
+                    }
+                }
+
+                // Apply the rule: if no 'yes' entries AND HQI 1 < threshold
+                if (!hasYes && hqi1 < threshold) {
+                    // Set first two IsMarked columns to 'yes'
+                    if (fields.length > 3) {
+                        fields[3] = 'yes';
+                    }
+                    if (fields.length > 6) {
+                        fields[6] = 'yes';
+                    }
+                    
+                    linesModified++;
+                    
+                    // Log every N modifications (not every single one)
+                    if (linesModified % LOG_INTERVAL === 0 || linesModified <= 10) {
+                        log(`Line ${i + 1}: HQI=${hqi1.toFixed(2)} → Flagged`, 'modified');
+                    }
+                    
+                    processedLines[i] = fields.join(';');
+                } else {
+                    processedLines[i] = line;
+                }
+                
+                // Yield to UI periodically
+                if (i % BATCH_SIZE === 0 && i > 0) {
+                    // Update progress
+                    const lineProgress = Math.round((i / totalLines) * 100);
+                    document.getElementById('progressText').textContent = 
+                        `File ${fileIdx + 1}/${totalFiles}: ${lineProgress}%`;
+                    document.getElementById('progressFill').style.width = 
+                        `${((fileIdx + (i / totalLines)) / totalFiles) * 100}%`;
+                    
+                    // Yield to let browser update UI
+                    await yieldToUI();
+                }
+            }
+            
+            // Log final count if we skipped some
+            if (linesModified > 10 && linesModified % LOG_INTERVAL !== 0) {
+                log(`... and ${linesModified % LOG_INTERVAL} more lines flagged`, 'modified');
+            }
+            
+            // Final progress update
+            document.getElementById('progressText').textContent = 
+                `File ${fileIdx + 1}/${totalFiles}: 100%`;
+
+            return {
+                content: processedLines.join(lineEnding),
+                linesScanned,
+                linesModified
+            };
+        }
+
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
